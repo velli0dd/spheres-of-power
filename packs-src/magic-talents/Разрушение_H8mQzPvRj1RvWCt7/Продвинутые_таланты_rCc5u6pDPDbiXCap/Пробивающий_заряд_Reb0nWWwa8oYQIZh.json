@@ -9,27 +9,17 @@
       "mL12wmpc69Do7rji": {
         "_id": "mL12wmpc69Do7rji",
         "type": "utility",
-        "name": "Подпитка (1 оч.): ваш разрушительный заряд игнорирует…",
+        "name": "Пробивающий заряд",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "ваш разрушительный заряд игнорирует сопротивление его виду урона у затронутых существ и предметов. Существа и предметы с иммунитетом к этому виду урона вместо этого считаются имеющими сопротивление."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": true,
       "associatedSphere": null,
       "tags": [],
-      "en": "Penetrating Blast"
+      "en": "Penetrating Blast",
+      "destruction": {
+        "description": "",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "ваш разрушительный заряд игнорирует сопротивление его виду урона у затронутых существ и предметов. Существа и предметы с иммунитетом к этому виду урона вместо этого считаются имеющими сопротивление."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

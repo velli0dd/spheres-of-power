@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "release": "node tools/release.mjs",
-    "pack": "node tools/build.mjs && fvtt package pack -n spheres --in packs-src/spheres --out packs -r && fvtt package pack -n magic-talents --in packs-src/magic-talents --out packs -r"
+    "pack": "node tools/build.mjs && fvtt package pack -n spheres --in packs-src/spheres --out packs -r && fvtt package pack -n magic-talents --in packs-src/magic-talents --out packs -r && npm run pack:classes",
+    "pack:classes": "fvtt package pack -n classes --in packs-src/classes --out packs -r"
   }
 }

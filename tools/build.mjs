@@ -346,6 +346,21 @@ function plainText(text, ctx) {
         .replace(/\*+/g, "");
 }
 
+function destructionRules(item, ctx) {
+    if (item.sphere !== "destruction") return undefined;
+    const description = item.body.filter(line => line.trim() && !line.startsWith("*")
+        && !line.startsWith("#")).map(line => plainText(line, ctx)).join("\n\n");
+    const natureLine = item.body.find(line => line.startsWith("**Зов природы (подпитка 0 оч.):**"));
+    const nature = natureLine ? plainText(natureLine.replace(/^\*\*.*?:\*\*\s*/, ""), ctx) : null;
+    const augments = item.body.flatMap(line => {
+        const match = line.trim().match(AUGMENT_RE);
+        if (!match) return [];
+        const [, cost, label, body] = match;
+        return [{ cost: Number(cost), label: label ?? null, text: plainText(body, ctx) }];
+    });
+    return { description, augments, nature };
+}
+
 /** Короткое имя подпитки: первая фраза текста. */
 function augmentName(cost, label, text) {
     const head = `Подпитка (${cost} оч.)${label ? `: ${label}` : ""}`;
@@ -376,9 +391,10 @@ function buildActivities(item, ctx) {
             });
         }
     }
+    const explicitCount = specs.length;
     // `augment: 2` в блоке действия — оно уже покрывает вторую подпитку элемента, отдельное не нужно
     const covered = new Set(specs.flatMap(s => (s.augment ?? "").split(",").map(n => Number(n.trim())).filter(Boolean)));
-    if (item.meta.augments !== "нет") {
+    if (item.meta.augments !== "нет" && item.sphere !== "destruction") {
         let n = 0;
         for (const line of item.body) {
             const m = line.trim().match(AUGMENT_RE);
@@ -388,12 +404,22 @@ function buildActivities(item, ctx) {
             specs.push({ name: augmentName(cost, label, flavor), type: "utility", activation: "special", cost, flavor });
         }
     }
+    if (item.sphere === "destruction" && !specs.length && item.meta.id) {
+        specs.push({ name: item.name, type: "utility" });
+    }
     if (specs.length > 20) warn(`${where}: ${specs.length} действий — проверьте, не слишком ли много`);
 
     const activities = {};
     specs.forEach((spec, i) => {
         const id = stableId("activity", item.sphere, item.meta.id ?? item.sphere, String(i));
         activities[id] = activityDoc(spec, id, (i + 1) * 100000);
+        if (item.sphere === "destruction") {
+            activities[id].flags[MODULE_ID] = {
+                blast: Boolean(spec.damage?.includes("| blast") || /^blast/.test(spec.damage ?? "")),
+                covered: (spec.augment ?? "").split(",").map(Number).filter(Boolean),
+                generated: i >= explicitCount
+            };
+        }
     });
     return activities;
 }
@@ -454,7 +480,8 @@ function itemDoc(item, ctx) {
                 advanced: meta.advanced === "да",
                 associatedSphere: meta.assoc ?? null,
                 tags: meta.tags ? meta.tags.split(",").map(t => t.trim()) : [],
-                en: meta.en ?? null
+                en: meta.en ?? null,
+                destruction: destructionRules(item, { ...ctx, item })
             }
         },
         _stats: { ...STATS },

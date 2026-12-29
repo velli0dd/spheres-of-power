@@ -5,7 +5,92 @@
   "img": "icons/magic/fire/explosion-fireball-large-orange.webp",
   "folder": "hKr6yF07Uvj46Tic",
   "system": {
-    "activities": {},
+    "activities": {
+      "Nt3spsTiFiiMu8YR": {
+        "_id": "Nt3spsTiFiiMu8YR",
+        "type": "utility",
+        "name": "Эпицентр",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
     "uses": {
       "spent": 0,
       "recovery": [],
@@ -52,7 +137,12 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Epicenter"
+      "en": "Epicenter",
+      "destruction": {
+        "description": "Вы обладаете иммунитетом к урону и прочим эффектам своих разрушительных зарядов. Это включает игнорирование труднопроходимой местности, созданной типом заряда, и иммунитет к собственным талантам (форма заряда) с длительностью больше мгновенной.",
+        "augments": [],
+        "nature": null
+      }
     }
   },
   "_stats": {

@@ -9,27 +9,17 @@
       "9dBEgAE8EV9xPAqe": {
         "_id": "9dBEgAE8EV9xPAqe",
         "type": "utility",
-        "name": "Подпитка (1 оч.): если затронутые существа добровольно покидают…",
+        "name": "Удерживающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "если затронутые существа добровольно покидают своё пространство до начала вашего следующего хода, они получают дополнительный урон силовым полем, равный количеству брошенных костей урона."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "protection",
       "tags": [],
-      "en": "Confining"
+      "en": "Confining",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. Любое существо, получившее урон от заряда, должно преуспеть в спасброске Силы, иначе до начала вашего следующего хода не может приблизиться к вам.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "если затронутые существа добровольно покидают своё пространство до начала вашего следующего хода, они получают дополнительный урон силовым полем, равный количеству брошенных костей урона."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

@@ -87,7 +87,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              1
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -213,7 +221,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              1
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -305,7 +321,18 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Retribution"
+      "en": "Retribution",
+      "destruction": {
+        "description": "",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вы можете использовать разрушительный заряд реакцией в ответ на получение урона от существа, которое вы видите в пределах дистанции. Ваш разрушительный заряд окружает и поражает существо, причинившее вам урон. Цель может совершить спасбросок Ловкости: при успехе урон уменьшается вдвое и отменяются дополнительные эффекты, которые (тип заряда) наложил бы на цель."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

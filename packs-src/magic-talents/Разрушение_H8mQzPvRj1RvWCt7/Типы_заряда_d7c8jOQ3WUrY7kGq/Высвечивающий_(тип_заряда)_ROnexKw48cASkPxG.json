@@ -9,27 +9,17 @@
       "RLK4L3LMPd4NEtNB": {
         "_id": "RLK4L3LMPd4NEtNB",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа, получившие урон, становятся…",
+        "name": "Высвечивающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, получившие урон, становятся видимыми и в темноте, а не только слабо заслонёнными."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "light",
       "tags": [],
-      "en": "Illuminating"
+      "en": "Illuminating",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон излучением. Любое существо, получившее урон от заряда, совершает с помехой все проверки Ловкости (Скрытность) и становится видимым в тусклом свете — в темноте оно считается находящимся лишь в слабо заслонённой местности. Эти эффекты длятся до начала вашего следующего хода.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа, получившие урон, становятся видимыми и в темноте, а не только слабо заслонёнными."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

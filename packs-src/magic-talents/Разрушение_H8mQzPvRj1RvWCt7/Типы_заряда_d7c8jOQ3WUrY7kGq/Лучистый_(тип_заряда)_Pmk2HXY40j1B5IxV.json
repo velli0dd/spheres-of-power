@@ -9,27 +9,17 @@
       "ju5vg2haP0edqMjc": {
         "_id": "ju5vg2haP0edqMjc",
         "type": "utility",
-        "name": "Подпитка (1 оч.): вместо этого существо становится ослеплённым…",
+        "name": "Лучистый",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "вместо этого существо становится ослеплённым до конца вашего следующего хода."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "light",
       "tags": [],
-      "en": "Radiant"
+      "en": "Radiant",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон излучением. Выберите одно существо, получившее урон от вашего разрушительного заряда. До конца вашего следующего хода оно совершает с помехой все броски атаки.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вместо этого существо становится ослеплённым до конца вашего следующего хода."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

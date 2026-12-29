@@ -9,27 +9,17 @@
       "wRyDMHZzHg0rY7rk": {
         "_id": "wRyDMHZzHg0rY7rk",
         "type": "utility",
-        "name": "Подпитка (1 оч.): выберите одну характеристику",
+        "name": "Сдерживающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "выберите одну характеристику; существа, получившие урон, должны преуспеть в спасброске Телосложения, иначе в течение 1 минуты совершают с помехой проверки этой характеристики."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "enhancement",
       "tags": [],
-      "en": "Hindering"
+      "en": "Hindering",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон некротической энергией. Скорость любого существа, получившего урон от заряда, уменьшается на 10 футов (но не ниже 5 футов) на 1 минуту. Несколько таких штрафов складываются.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "выберите одну характеристику; существа, получившие урон, должны преуспеть в спасброске Телосложения, иначе в течение 1 минуты совершают с помехой проверки этой характеристики."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

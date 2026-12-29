@@ -9,27 +9,17 @@
       "aDUE7pdsOrZciJJF": {
         "_id": "aDUE7pdsOrZciJJF",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа вместо этого становятся отравленными…",
+        "name": "Ядовитый",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа вместо этого становятся отравленными на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "alteration",
       "tags": [],
-      "en": "Poison"
+      "en": "Poison",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон ядом. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Телосложения. Любое существо, получившее урон от заряда, становится отравленным до начала вашего следующего хода.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа вместо этого становятся отравленными на 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

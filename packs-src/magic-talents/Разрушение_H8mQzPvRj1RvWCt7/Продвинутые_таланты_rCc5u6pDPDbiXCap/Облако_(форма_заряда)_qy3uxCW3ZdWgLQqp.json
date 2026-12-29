@@ -87,7 +87,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              1
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -213,7 +221,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              1
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -256,94 +272,6 @@
               }
             }
           ]
-        }
-      },
-      "pxsei5QOZdbTAkPH": {
-        "_id": "pxsei5QOZdbTAkPH",
-        "type": "utility",
-        "name": "Подпитка (2 оч.): эффект сохраняется до конца длительности без…",
-        "img": "",
-        "sort": 300000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "2",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "эффект сохраняется до конца длительности без концентрации. Эту подпитку можно применить в свой ход после сотворения эффекта, не тратя действия."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
         }
       }
     },
@@ -393,7 +321,23 @@
       "advanced": true,
       "associatedSphere": null,
       "tags": [],
-      "en": "Cloud"
+      "en": "Cloud",
+      "destruction": {
+        "description": "",
+        "augments": [
+          {
+            "cost": 3,
+            "label": null,
+            "text": "вы можете превратить разрушительный заряд в клубящееся облако разрушения. Облако занимает цилиндр радиусом 15 футов и высотой 15 футов и остаётся на месте, если вы бонусным действием не прикажете ему переместиться — тогда оно смещается на 40 футов. Область внутри облака сильно заслонена. Любое существо, входящее в облако или начинающее в нём ход, подвергается эффектам вашего разрушительного заряда и должно совершить спасбросок Ловкости. При успехе оно получает половину урона и избегает дополнительных эффектов, которые (тип заряда) наложил бы на цель. Радиус и высота цилиндра увеличиваются на 5 футов на 11-м уровне (радиус 20 футов, высота 20 футов) и на 17-м уровне (радиус 25 футов, высота 20 футов)."
+          },
+          {
+            "cost": 2,
+            "label": null,
+            "text": "эффект сохраняется до конца длительности без концентрации. Эту подпитку можно применить в свой ход после сотворения эффекта, не тратя действия."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

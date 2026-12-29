@@ -9,27 +9,17 @@
       "qPF0M72P4zNpk5Sv": {
         "_id": "qPF0M72P4zNpk5Sv",
         "type": "utility",
-        "name": "Подпитка (1 оч.): ваш разрушительный заряд причиняет полный…",
+        "name": "Теневой",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "ваш разрушительный заряд причиняет полный урон вместо половины."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "illusion",
       "tags": [],
-      "en": "Shadow"
+      "en": "Shadow",
+      "destruction": {
+        "description": "Каждый раз, применяя этот талант (тип заряда), выберите вид урона. Ваш разрушительный заряд причиняет урон выбранного вида, но только половину. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Интеллекта.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "ваш разрушительный заряд причиняет полный урон вместо половины."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

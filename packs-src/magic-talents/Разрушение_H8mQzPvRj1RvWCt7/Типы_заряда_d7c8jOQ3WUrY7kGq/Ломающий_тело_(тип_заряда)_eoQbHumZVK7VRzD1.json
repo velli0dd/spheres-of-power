@@ -9,27 +9,17 @@
       "ydyh7aKkhnJ2FLk3": {
         "_id": "ydyh7aKkhnJ2FLk3",
         "type": "utility",
-        "name": "Подпитка (1 оч.): помеха длится 1 минуту",
+        "name": "Ломающий тело",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "помеха длится 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "alteration",
       "tags": [],
-      "en": "Form-Breaking"
+      "en": "Form-Breaking",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет дробящий урон. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Силы. Любое существо, получившее урон от заряда, совершает с помехой проверки Силы (Атлетика) и Ловкости (Акробатика) до начала вашего следующего хода.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "помеха длится 1 минуту. Цель может повторять спасбросок в конце каждого своего хода, оканчивая эффект на себе при успехе."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

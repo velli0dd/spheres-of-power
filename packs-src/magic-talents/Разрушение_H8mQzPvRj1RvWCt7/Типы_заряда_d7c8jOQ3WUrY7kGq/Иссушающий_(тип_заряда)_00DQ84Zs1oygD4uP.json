@@ -9,27 +9,17 @@
       "4wuy3iv8q61isfXW": {
         "_id": "4wuy3iv8q61isfXW",
         "type": "utility",
-        "name": "Подпитка (2 оч.): существа, получившие урон от заряда, больше…",
+        "name": "Иссушающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "2",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, получившие урон от заряда, больше не могут совершить спасбросок, чтобы избежать увеличения уровня истощения."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "death",
       "tags": [],
-      "en": "Draining"
+      "en": "Draining",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон некротической энергией. Любое существо, получившее урон от заряда, должно преуспеть в спасброске Телосложения, иначе его уровень истощения увеличивается на 1 на количество раундов, равное вашему бонусу мастерства. Этот эффект не складывается сам с собой. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Телосложения.",
+        "augments": [
+          {
+            "cost": 2,
+            "label": null,
+            "text": "существа, получившие урон от заряда, больше не могут совершить спасбросок, чтобы избежать увеличения уровня истощения."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

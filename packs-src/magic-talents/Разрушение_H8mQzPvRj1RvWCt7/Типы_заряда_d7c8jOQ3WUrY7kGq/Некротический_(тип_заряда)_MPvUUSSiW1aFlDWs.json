@@ -9,27 +9,17 @@
       "gXxEabJI4JphG0t3": {
         "_id": "gXxEabJI4JphG0t3",
         "type": "utility",
-        "name": "Подпитка (1 оч.): помеха длится 1 минуту",
+        "name": "Некротический",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "помеха длится 1 минуту."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "death",
       "tags": [],
-      "en": "Necrotic"
+      "en": "Necrotic",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон некротической энергией. Любое существо, получившее урон от заряда, до конца вашего следующего хода совершает с помехой спасброски от эффектов школы Некромантии и сферы Смерти. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Телосложения.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "помеха длится 1 минуту."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

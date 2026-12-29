@@ -9,27 +9,17 @@
       "lCnjOMkHzuSwaggt": {
         "_id": "lCnjOMkHzuSwaggt",
         "type": "utility",
-        "name": "Подпитка (1 оч.): вы можете выбрать количество существ,…",
+        "name": "Оберегающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "вы можете выбрать количество существ, получивших урон, вплоть до вашего бонуса мастерства."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "protection",
       "tags": [],
-      "en": "Warding"
+      "en": "Warding",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет дробящий урон. Выберите существо, которому вы причинили урон зарядом. Вы получаете сопротивление урону от первой атаки или эффекта этого существа, причиняющих вам урон до начала вашего следующего хода.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вы можете выбрать количество существ, получивших урон, вплоть до вашего бонуса мастерства."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

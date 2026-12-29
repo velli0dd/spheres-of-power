@@ -9,27 +9,17 @@
       "EmGePNcb2ofkGdPC": {
         "_id": "EmGePNcb2ofkGdPC",
         "type": "utility",
-        "name": "Подпитка (1 оч.): любое существо, получившее урон от заряда, до…",
+        "name": "Гравитационный",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "любое существо, получившее урон от заряда, до конца вашего следующего раунда совершает с помехой спасброски от эффектов сферы Телекинеза."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "telekinesis",
       "tags": [],
-      "en": "Gravity"
+      "en": "Gravity",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. Выберите существо, которому вы причинили урон зарядом. До начала вашего следующего раунда другие существа совершают броски атаки по нему с преимуществом.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "любое существо, получившее урон от заряда, до конца вашего следующего раунда совершает с помехой спасброски от эффектов сферы Телекинеза."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

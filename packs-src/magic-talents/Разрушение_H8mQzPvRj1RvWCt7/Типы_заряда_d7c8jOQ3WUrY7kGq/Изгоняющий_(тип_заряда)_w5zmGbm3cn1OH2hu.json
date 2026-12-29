@@ -9,27 +9,17 @@
       "ux2d5x61GJmkryyI": {
         "_id": "ux2d5x61GJmkryyI",
         "type": "utility",
-        "name": "Подпитка (1 оч.): изгоняющий заряд действует на любую цель,…",
+        "name": "Изгоняющий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "изгоняющий заряд действует на любую цель, находящуюся не на родном плане, а не только на призванных или вызванных существ."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,95 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        }
-      },
-      "YFEEaA8IYbAAyJwP": {
-        "_id": "YFEEaA8IYbAAyJwP",
-        "type": "utility",
-        "name": "Подпитка (4 оч.): призванные или вызванные существа, получившие…",
-        "img": "",
-        "sort": 200000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
         },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "4",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "призванные или вызванные существа, получившие урон (или любые цели не на родном плане, если применена подпитка за 1 оч.), должны преуспеть в спасброске Харизмы, иначе изгоняются на свой родной план."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
         "roll": {
           "formula": "",
           "name": "",
@@ -229,7 +137,23 @@
       "advanced": false,
       "associatedSphere": "warp",
       "tags": [],
-      "en": "Dismissing"
+      "en": "Dismissing",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. Вы совершаете с преимуществом все броски атаки в рамках разрушительного заряда, если цель призвана или вызвана (например, сферой Призыва или заклинанием школы Вызова). Призванные и вызванные существа совершают с помехой спасброски от вашего разрушительного заряда. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Харизмы.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "изгоняющий заряд действует на любую цель, находящуюся не на родном плане, а не только на призванных или вызванных существ."
+          },
+          {
+            "cost": 4,
+            "label": null,
+            "text": "призванные или вызванные существа, получившие урон (или любые цели не на родном плане, если применена подпитка за 1 оч.), должны преуспеть в спасброске Харизмы, иначе изгоняются на свой родной план."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

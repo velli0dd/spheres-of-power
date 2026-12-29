@@ -9,27 +9,17 @@
       "hPBxNGnpejtlXnyA": {
         "_id": "hPBxNGnpejtlXnyA",
         "type": "utility",
-        "name": "Подпитка (1 оч.): реакцией, когда вы бросаете урон…",
+        "name": "Мастер зарядов",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "реакцией, когда вы бросаете урон разрушительного заряда, причиняющего урон выбранного вида, вы можете в этом раунде считать любые 1 и 2 на костях урона как 3."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Blaster Adept"
+      "en": "Blaster Adept",
+      "destruction": {
+        "description": "Выберите один вид урона. Когда вы бросаете урон разрушительного заряда, причиняющего урон выбранного вида, вы можете добавить к нему модификатор заклинательной характеристики.\n\nВы можете взять этот талант несколько раз, каждый раз выбирая другой вид урона.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "реакцией, когда вы бросаете урон разрушительного заряда, причиняющего урон выбранного вида, вы можете в этом раунде считать любые 1 и 2 на костях урона как 3."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

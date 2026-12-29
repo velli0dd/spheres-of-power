@@ -9,27 +9,17 @@
       "lwMakgJvL7H2FWKp": {
         "_id": "lwMakgJvL7H2FWKp",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа, проваливающие спасбросок, совершают…",
+        "name": "Энтропийный",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, проваливающие спасбросок, совершают с помехой все спасброски, а не только физические."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "time",
       "tags": [],
-      "en": "Entropic"
+      "en": "Entropic",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон некротической энергией. Любое существо, получившее урон от заряда, должно совершить спасбросок Телосложения, иначе в течение 1 раунда совершает с помехой физические спасброски (Силы, Ловкости, Телосложения). Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Телосложения. Существа, которые явно не страдают от старения, обладают иммунитетом к этому эффекту.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа, проваливающие спасбросок, совершают с помехой все спасброски, а не только физические."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

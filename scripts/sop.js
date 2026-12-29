@@ -3,11 +3,19 @@ const { SchemaField, NumberField, StringField } = foundry.data.fields;
 
 /** Путь к очкам заклинаний для расхода в действиях (consumption target «attribute»). */
 const SPELL_POINTS_PATH = "spheres.spellPoints.value";
+const TEMP_SPELL_POINTS_PATH = "spheres.spellPoints.temporary";
+const SPHERE_PROGRESSIONS = {
+    sphereFull: { label: "SOP.progression.Full.label", divisor: 1 },
+    sphereHalf: { label: "SOP.progression.Half.label", divisor: 2, roundUp: true },
+    sphereThird: { label: "SOP.progression.Third.label", divisor: 3 }
+};
 
 import {
     hasAddictiveCastingDrawback,
     injectAddictionPips
 } from "./addictive-casting.js";
+import { registerDestruction } from "./destruction.js";
+import { temporaryPoints } from "./destruction-points.js";
 
 const TEMPLATE_DIR = `modules/${MODULE_ID}/templates/actors`;
 
@@ -24,7 +32,8 @@ export class SpheresCharacterData extends dnd5e.dataModels.actor.CharacterData {
             spellPoints: new SchemaField({
                 value: new NumberField({ initial: 0, min: 0, integer: true }),
                 max: new NumberField({ initial: 0, min: 0, integer: true }),
-                bonus: new NumberField({ initial: 0, integer: true })
+                bonus: new NumberField({ initial: 0, integer: true }),
+                temporary: new NumberField({ initial: 0, min: 0, integer: true })
             }),
             casterLevel: new NumberField({ initial: 0, min: 0, integer: true }),
             // Ключевая характеристика традиции; пусто — берётся заклинательная характеристика dnd5e
@@ -63,17 +72,14 @@ export class SpheresCharacterData extends dnd5e.dataModels.actor.CharacterData {
     }
 
     /**
-     * Уровень заклинателя считается по правилам из CONFIG.DND5E.spellcasting.sphere
-     * (divisor / roundUp) — конфиг остаётся единственным источником правды.
-     * Если нужно округление вниз у половинного заклинателя, поставь roundUp: false в конфиге.
+     * Классы Сфер вносят свой уровень с учётом делителя и округления прогрессии.
      */
     _computeSphereCasterLevel() {
-        const progressions = CONFIG.DND5E.spellcasting.sphere?.progression ?? {};
         let cl = 0;
 
         for (const cls of this.parent.items) {
             if (cls.type !== "class") continue;
-            const cfg = progressions[cls.system.spellcasting?.progression];
+            const cfg = SPHERE_PROGRESSIONS[cls.system.spellcasting?.progression];
             if (!cfg) continue;
 
             const round = cfg.roundUp ? Math.ceil : Math.floor;
@@ -93,12 +99,20 @@ export class SpheresCharacterData extends dnd5e.dataModels.actor.CharacterData {
         sp.baseMax = baseMax;
         sp.max = Math.max(0, baseMax + (sp.bonus ?? 0));
         sp.value = Math.clamp(sp.value ?? 0, 0, sp.max);
+        sp.temporary = temporaryPoints(this.parent, sp.temporary);
 
         // Ключевая характеристика: СЛ сферы = 8 + БМ + мод., атака сферы = БМ + мод. (книга, стр. 5).
         // БМ уже учитывает штраф манозависимости.
         const prof = this.attributes.prof || 0;
-        const key = this.spheres.ability || this.attributes.spellcasting || "";
+        const sphereClass = [...this.parent.items].filter(item => item.type === "class" && item.system.levels > 0
+            && Object.hasOwn(SPHERE_PROGRESSIONS, item.system.spellcasting?.progression)
+            && this.abilities[item.system.spellcasting.ability])
+            .sort((a, b) => b.system.levels - a.system.levels)[0];
+        const defaultAbility = [sphereClass?.system.spellcasting.ability, this.attributes.spellcasting]
+            .find(ability => ability && this.abilities[ability]) ?? "";
+        const key = this.abilities[this.spheres.ability] ? this.spheres.ability : defaultAbility;
         const mod = this.abilities[key]?.mod ?? 0;
+        this.spheres.defaultAbility = defaultAbility;
         this.spheres.keyAbility = key;
         this.spheres.mod = mod;
         this.spheres.attack = prof + mod;
@@ -130,7 +144,9 @@ class SpheresCharacterSheet extends dnd5e.applications.actor.CharacterActorSheet
     static PARTS = {
         ...super.PARTS,
         spheres: {
+            container: { classes: ["tab-body"], id: "tabs" },
             template: `${TEMPLATE_DIR}/spheres-tab.hbs`,
+            templates: ["systems/dnd5e/templates/inventory/activity.hbs"],
             scrollable: [".items-list"]
         }
     };
@@ -151,18 +167,6 @@ class SpheresCharacterSheet extends dnd5e.applications.actor.CharacterActorSheet
                 return this._prepareFeaturesFilteredContext(context, options);
             default:
                 return context;
-        }
-    }
-
-    /** @inheritDoc */
-    _onRender(context, options) {
-        super._onRender(context, options);
-
-        // Переносим часть «spheres» внутрь .tab-body, рядом с остальными вкладками
-        const tabBody = this.element.querySelector(".tab-body");
-        const spheresPart = this.element.querySelector('[data-application-part="spheres"]');
-        if (tabBody && spheresPart && spheresPart.parentElement !== tabBody) {
-            tabBody.appendChild(spheresPart);
         }
     }
 
@@ -301,20 +305,12 @@ function activateSpellPointMeter(sheet, root) {
     });
 }
 
-/** Включён ли режим редактирования листа (а не просто доступно редактирование). */
-function isEditMode(sheet) {
-    if (!sheet.isEditable) return false;
-    const modes = sheet.constructor.MODES;
-    if (modes && "_mode" in sheet) return sheet._mode === modes.EDIT;
-    return true; // если dnd5e изменит внутреннее API, шестерёнка просто будет видна всегда
-}
-
 /** Диалог: базовый максимум и ситуативный бонус к очкам заклинаний. */
 async function openSpellPointsConfig(actor) {
     const L = key => game.i18n.localize(key);
     const source = actor._source.system.spheres.spellPoints;
     const ability = actor._source.system.spheres.ability ?? "";
-    const fallback = CONFIG.DND5E.abilities[actor.system.attributes.spellcasting]?.label;
+    const fallback = CONFIG.DND5E.abilities[actor.system.spheres.defaultAbility]?.label;
     const options = [
         `<option value="">${L("SOP.KeyAbilityDefault")}${fallback ? ` (${fallback})` : ""}</option>`,
         ...Object.entries(CONFIG.DND5E.abilities).map(([id, cfg]) =>
@@ -361,10 +357,12 @@ async function openSpellPointsConfig(actor) {
     });
     if (!result) return;
 
+    const current = actor.system.spheres.spellPoints.value;
     await actor.update({
         "system.spheres.ability": result.ability,
         "system.spheres.spellPoints.max": result.max,
-        "system.spheres.spellPoints.bonus": result.bonus
+        "system.spheres.spellPoints.bonus": result.bonus,
+        [`system.${SPELL_POINTS_PATH}`]: Math.min(current, Math.max(0, result.max + result.bonus))
     });
 }
 
@@ -380,6 +378,8 @@ function activateSpellPointConfig(sheet, root) {
  * Хук рендера листа. Сначала асинхронно готовим HTML, и только потом
  * синхронно удаляем старые копии и вставляем новые — так дублей не бывает.
  */
+const sidebarRenders = new WeakMap();
+
 async function injectSidebarWidgets(sheet, html) {
     const element = html instanceof HTMLElement
         ? html
@@ -388,10 +388,13 @@ async function injectSidebarWidgets(sheet, html) {
 
     const spheres = sheet.actor?.system?.spheres;
     if (!spheres) return;
+    const sidebar = element.querySelector(".sidebar") ?? element;
+    const render = Symbol();
+    sidebarRenders.set(sheet, render);
 
     const max = spheres.spellPoints?.max ?? 0;
     const value = spheres.spellPoints?.value ?? 0;
-    const editMode = isEditMode(sheet);
+    const editMode = sheet.isEditable && (sheet.isEditMode ?? true);
 
     // В режиме редактирования метр виден всегда — иначе при max = 0 до шестерёнки не добраться
     let content = null;
@@ -408,21 +411,21 @@ async function injectSidebarWidgets(sheet, html) {
         );
     }
 
-    // --- дальше всё синхронно ---
-    element.querySelectorAll(".custom-spell-points").forEach(n => n.remove());
+    if (sidebarRenders.get(sheet) !== render) return;
+    sidebar.querySelectorAll(".custom-spell-points").forEach(n => n.remove());
 
     if (content) {
-        const firstGroup = element.querySelector(".meter-group");
+        const firstGroup = sidebar.querySelector(".meter-group");
         if (firstGroup) firstGroup.insertAdjacentHTML("afterend", content);
-        else element.insertAdjacentHTML("beforeend", content);
+        else sidebar.insertAdjacentHTML("beforeend", content);
 
-        const inserted = element.querySelector(".custom-spell-points");
+        const inserted = sidebar.querySelector(".custom-spell-points");
         activateSpellPointMeter(sheet, inserted);
         activateSpellPointConfig(sheet, inserted);
     }
 
     // Зависимость не зависит от наличия очков заклинаний
-    injectAddictionPips(sheet, element);
+    injectAddictionPips(sheet, sidebar);
 }
 
 /* -------------------------------------------- */
@@ -434,13 +437,8 @@ Hooks.once("init", () => {
 
     CONFIG.DND5E.spellcasting.sphere = {
         label: "SOP.progression.label",
-        type: "multi",
-        order: 20,
-        progression: {
-            sphereFull: { label: "SOP.progression.Full.label", divisor: 1 },
-            sphereHalf: { label: "SOP.progression.Half.label", divisor: 2, roundUp: true },
-            sphereThird: { label: "SOP.progression.Third.label", divisor: 3 }
-        }
+        order: 30,
+        progression: SPHERE_PROGRESSIONS
     };
 
     CONFIG.DND5E.featureTypes.sphere = {
@@ -474,13 +472,11 @@ Hooks.once("i18nInit", () => {
         }
     }
 
-    // Локализация — повторный вызов на уже переведённой строке безвреден
     const casting = CONFIG.DND5E.spellcasting.sphere;
-    if (casting) {
-        casting.label = game.i18n.localize(casting.label);
-        for (const prog of Object.values(casting.progression)) {
-            prog.label = game.i18n.localize(prog.label);
-        }
+    if (casting) casting.label = game.i18n.localize(casting.label);
+    for (const [key, progression] of Object.entries(SPHERE_PROGRESSIONS)) {
+        const configured = CONFIG.DND5E.spellProgression?.[key];
+        if (configured) configured.label = game.i18n.localize(progression.label);
     }
 });
 
@@ -490,7 +486,7 @@ Hooks.once("i18nInit", () => {
  * Если dnd5e его не задаёт, ядро Foundry само берёт поля из схемы.
  */
 Hooks.once("setup", () => {
-    const tracked = CONFIG.Actor.trackableAttributes;
+    const tracked = CONFIG.Actor.trackableAttributes?.character ?? CONFIG.Actor.trackableAttributes;
     if (!tracked) return;
 
     if (Array.isArray(tracked.bar) && !tracked.bar.includes("spheres.spellPoints")) {
@@ -504,7 +500,11 @@ Hooks.once("setup", () => {
 /** Очки заклинаний можно указывать как расходуемый ресурс в действиях. dnd5e заполняет список в своём setup. */
 Hooks.once("setup", () => {
     const resources = CONFIG.DND5E.consumableResources;
-    if (Array.isArray(resources) && !resources.includes(SPELL_POINTS_PATH)) resources.push(SPELL_POINTS_PATH);
+    if (Array.isArray(resources)) {
+        for (const path of [SPELL_POINTS_PATH, TEMP_SPELL_POINTS_PATH]) {
+            if (!resources.includes(path)) resources.push(path);
+        }
+    }
 });
 
 /** Запас очков заклинаний полностью восстанавливается после продолжительного отдыха (книга, стр. 5). */
@@ -518,17 +518,38 @@ Hooks.on("dnd5e.preRestCompleted", (actor, result) => {
  * На один эффект сферы (вместе с подпитками) нельзя потратить больше очков, чем бонус мастерства
  * (книга, стр. 5). Считаем очки, которые списывает это действие.
  */
-Hooks.on("dnd5e.preActivityConsumption", (activity, usageConfig) => {
-    const sp = activity.actor?.system.spheres?.spellPoints;
-    if (!sp || (usageConfig.consume?.resources === false)) return;
+Hooks.on("dnd5e.activityConsumption", (activity, _usageConfig, _messageConfig, updates) => {
+    const actor = activity.actor;
+    const sp = actor?.system.spheres?.spellPoints;
+    if (!sp) return;
 
-    const cost = activity.consumption.targets
-        .filter(t => (t.type === "attribute") && (t.target === SPELL_POINTS_PATH))
-        .reduce((sum, t) => sum + (Number(t.value) || 0), 0);
+    const spent = (path, current) => {
+        const remaining = updates.actor[`system.${path}`];
+        return Number.isFinite(remaining) ? Math.max(0, current - remaining) : 0;
+    };
+    const temporary = spent(TEMP_SPELL_POINTS_PATH, sp.temporary);
+    const cost = spent(SPELL_POINTS_PATH, sp.value) + temporary;
+    if (temporary > temporaryPoints(actor)) {
+        ui.notifications.warn(game.i18n.localize("SOP.Destruction.NotEnough"));
+        return false;
+    }
     if (cost <= sp.maxSpend) return;
 
     ui.notifications.warn(game.i18n.format("SOP.Warning.MaxSpend", { cost, max: sp.maxSpend }));
     return false;
 });
 
+Hooks.on("createItem", (item, _options, userId) => {
+    if (userId !== game.user.id || item.type !== "class") return;
+    const reserve = item.getFlag(MODULE_ID, "startingSpellPoints");
+    const actor = item.actor;
+    const stored = actor?._source.system.spheres?.spellPoints;
+    if (!actor?.isOwner || !stored || !Number.isInteger(reserve) || reserve <= 0
+        || stored.max || stored.value || stored.bonus) return;
+
+    actor.update({ [`system.${SPELL_POINTS_PATH}`]: reserve, "system.spheres.spellPoints.max": reserve })
+        .catch(error => Hooks.onError("Spheres of Power | Starting spell points", error, { log: "error", notify: "error" }));
+});
+
 Hooks.on("renderCharacterActorSheet", injectSidebarWidgets);
+registerDestruction();

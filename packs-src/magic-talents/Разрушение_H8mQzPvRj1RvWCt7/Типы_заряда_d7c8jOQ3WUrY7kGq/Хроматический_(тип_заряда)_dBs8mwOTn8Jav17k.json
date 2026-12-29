@@ -9,27 +9,17 @@
       "Cnl6Oqs8u5V5EADa": {
         "_id": "Cnl6Oqs8u5V5EADa",
         "type": "utility",
-        "name": "Подпитка (1 оч.): соответствие результатов меняется",
+        "name": "Хроматический",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "соответствие результатов меняется: 1 — силовым полем, 2 — некротической энергией, 3 — психической энергией, 4 — излучением, 5 или 6 — на ваш выбор: кислотой, дробящий, холодом, огнём, электричеством, колющий, ядом, рубящий или звуком."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,95 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        }
-      },
-      "VW1DlkexOG3BxGLX": {
-        "_id": "VW1DlkexOG3BxGLX",
-        "type": "utility",
-        "name": "Подпитка (1 оч.): вы можете бросать по таблице «Общая",
-        "img": "",
-        "sort": 200000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
         },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "вы можете бросать по таблице «Общая: дикая магия» вместо таблицы «Заговоры: дикая магия»."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
         "roll": {
           "formula": "",
           "name": "",
@@ -231,7 +139,23 @@
       "tags": [
         "дикая магия"
       ],
-      "en": "Chromatic"
+      "en": "Chromatic",
+      "destruction": {
+        "description": "Бросьте к6: ваш разрушительный заряд причиняет урон вида, соответствующего результату: 1 — кислотой, 2 — холодом, 3 — огнём, 4 — электричеством, 5 — ядом, 6 — звуком. Вы можете бросить по таблице «Заговоры: дикая магия» и применить эффекты результата в дополнение к заряду.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "соответствие результатов меняется: 1 — силовым полем, 2 — некротической энергией, 3 — психической энергией, 4 — излучением, 5 или 6 — на ваш выбор: кислотой, дробящий, холодом, огнём, электричеством, колющий, ядом, рубящий или звуком."
+          },
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вы можете бросать по таблице «Общая: дикая магия» вместо таблицы «Заговоры: дикая магия»."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

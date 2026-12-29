@@ -9,27 +9,17 @@
       "bWdnIyTRsGGZDCRk": {
         "_id": "bWdnIyTRsGGZDCRk",
         "type": "utility",
-        "name": "Подпитка (1 оч.): помеха распространяется на все броски атаки,…",
+        "name": "Проклинающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "помеха распространяется на все броски атаки, проверки характеристик и спасброски до конца вашего следующего хода."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -143,7 +139,18 @@
       "tags": [
         "проклятие"
       ],
-      "en": "Cursed"
+      "en": "Cursed",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон некротической энергией. Любое существо, получившее урон от заряда, совершает с помехой свою следующую проверку характеристики или спасбросок до конца вашего следующего хода.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "помеха распространяется на все броски атаки, проверки характеристик и спасброски до конца вашего следующего хода."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

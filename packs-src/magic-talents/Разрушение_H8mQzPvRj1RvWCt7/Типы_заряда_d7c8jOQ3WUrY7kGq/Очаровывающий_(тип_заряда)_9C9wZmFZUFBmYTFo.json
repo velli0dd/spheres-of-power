@@ -9,27 +9,17 @@
       "ErZmLgWpVjobjsFQ": {
         "_id": "ErZmLgWpVjobjsFQ",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа, проваливающие спасбросок, вместо…",
+        "name": "Очаровывающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, проваливающие спасбросок, вместо этого становятся очарованными на 1 минуту. Цель может повторять спасбросок в конце своего хода, оканчивая эффект на себе при успехе."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "mind",
       "tags": [],
-      "en": "Charming"
+      "en": "Charming",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон психической энергией. Любое существо, получившее урон от заряда, должно совершить спасбросок Харизмы, иначе становится очарованным до начала вашего следующего хода. Существо, очарованное этим зарядом, может повторить спасбросок каждый раз, когда получает урон, оканчивая состояние при успехе. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Харизмы.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа, проваливающие спасбросок, вместо этого становятся очарованными на 1 минуту. Цель может повторять спасбросок в конце своего хода, оканчивая эффект на себе при успехе."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

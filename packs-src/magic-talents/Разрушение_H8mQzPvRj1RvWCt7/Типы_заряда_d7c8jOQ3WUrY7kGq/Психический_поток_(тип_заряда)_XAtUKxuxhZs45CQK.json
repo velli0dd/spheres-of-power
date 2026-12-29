@@ -9,27 +9,17 @@
       "SvDQTyZKnk5PjJdp": {
         "_id": "SvDQTyZKnk5PjJdp",
         "type": "utility",
-        "name": "Подпитка (1 оч.): время, в течение которого существо должно…",
+        "name": "Психический поток",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "время, в течение которого существо должно выбирать между действием и бонусным действием, увеличивается до 1 минуты. Цель может повторять спасбросок в конце своего хода, оканчивая эффект на себе при успехе."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "divination",
       "tags": [],
-      "en": "Psychic Deluge"
+      "en": "Psychic Deluge",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон психической энергией. Любое существо, получившее урон от заряда, должно совершить спасбросок Интеллекта, иначе в течение 1 раунда в свой ход может совершить либо действие, либо бонусное действие, но не оба. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Интеллекта.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "время, в течение которого существо должно выбирать между действием и бонусным действием, увеличивается до 1 минуты. Цель может повторять спасбросок в конце своего хода, оканчивая эффект на себе при успехе."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

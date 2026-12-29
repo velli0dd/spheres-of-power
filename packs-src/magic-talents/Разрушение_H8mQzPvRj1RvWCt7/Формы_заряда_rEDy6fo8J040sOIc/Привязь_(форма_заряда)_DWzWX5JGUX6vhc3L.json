@@ -77,7 +77,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "attack": {
           "ability": "none",
           "bonus": "@spheres.mod",
@@ -209,7 +215,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "attack": {
           "ability": "none",
           "bonus": "@spheres.mod",
@@ -331,7 +343,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -447,7 +465,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -490,94 +514,6 @@
               }
             }
           ]
-        }
-      },
-      "ai9AIzwSJ4DNcTVA": {
-        "_id": "ai9AIzwSJ4DNcTVA",
-        "type": "utility",
-        "name": "Подпитка (2 оч.): эффект сохраняется до конца длительности без…",
-        "img": "",
-        "sort": 500000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "2",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "эффект сохраняется до конца длительности без концентрации. Эту подпитку можно применить в свой ход после сотворения эффекта, не тратя действия."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
         }
       }
     },
@@ -627,7 +563,18 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Tether"
+      "en": "Tether",
+      "destruction": {
+        "description": "Ваш разрушительный заряд привязывает цель к вам. Совершите рукопашную (если цель в пределах вашей естественной досягаемости) или дальнобойную атаку заклинанием по существу или предмету в пределах 30 футов, чтобы причинить урон разрушительного заряда и привязать цель к себе. Цель не может отдаляться от вас без вашего разрешения. Пока привязь существует, ни вы, ни цель не можете удалиться друг от друга больше чем на 30 футов. Каждый из вас может попытаться тащить другого, для чего совершается состязание проверок Силы; если перемещающееся существо побеждает, оно может переместиться на расстояние до половины своей скорости, таща другого за собой. Существ, которые больше на два размера или сильнее, нельзя тащить: они перемещаются свободно с полной скоростью, таща меньшее существо.\n\nПока привязь существует, вы можете бонусным действием причинять привязанной цели урон разрушительного заряда. Привязанная цель может избежать урона успешным спасброском Ловкости, но если итоговая стоимость вашего разрушительного заряда составляет 1 оч. или больше, успешный спасбросок вместо этого вдвое уменьшает урон и отменяет дополнительные эффекты, которые (тип заряда) наложил бы на цель. Поскольку это один длящийся заряд, его тип и прочие параметры задаются при сотворении.\n\nКД привязи равен 10 + ваш бонус мастерства, а хитов у неё 3 за каждый уровень заклинателя; хиты восстанавливаются в начале вашего хода. Привязь обладает иммунитетом к урону психической энергией и к урону того же вида, что и разрушительный заряд.",
+        "augments": [
+          {
+            "cost": 2,
+            "label": null,
+            "text": "эффект сохраняется до конца длительности без концентрации. Эту подпитку можно применить в свой ход после сотворения эффекта, не тратя действия."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

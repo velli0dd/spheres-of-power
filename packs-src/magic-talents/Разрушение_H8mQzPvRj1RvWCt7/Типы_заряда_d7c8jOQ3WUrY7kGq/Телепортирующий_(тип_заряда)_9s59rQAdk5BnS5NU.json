@@ -9,27 +9,17 @@
       "yEx5lurBlZTQCD0S": {
         "_id": "yEx5lurBlZTQCD0S",
         "type": "utility",
-        "name": "Подпитка (1 оч.): дистанция телепортации увеличивается вплоть…",
+        "name": "Телепортирующий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "дистанция телепортации увеличивается вплоть до 20 футов."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "warp",
       "tags": [],
-      "en": "Teleporting"
+      "en": "Teleporting",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. Любое существо, получившее урон от заряда, должно преуспеть в спасброске Мудрости, иначе телепортируется на 5 футов в выбранном вами направлении. Оно должно оказаться на поверхности, способной его выдержать, и не может быть перемещено внутрь твёрдых предметов или в заведомо опасные места.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "дистанция телепортации увеличивается вплоть до 20 футов."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

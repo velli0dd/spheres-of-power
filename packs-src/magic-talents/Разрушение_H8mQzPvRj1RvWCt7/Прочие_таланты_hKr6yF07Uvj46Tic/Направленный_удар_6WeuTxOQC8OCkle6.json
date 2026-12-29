@@ -9,27 +9,17 @@
       "2lGJ0kS1E7kEFoKN": {
         "_id": "2lGJ0kS1E7kEFoKN",
         "type": "utility",
-        "name": "Подпитка (1 оч.): вы совершаете с преимуществом броски атаки…",
+        "name": "Направленный удар",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "вы совершаете с преимуществом броски атаки заклинанием в рамках разрушительного заряда. Если подпитка даёт разрушительному заряду дополнительные броски атаки (например, талант Луч (форма заряда)), преимущество получают все броски атаки заклинанием этого сотворения. Если у вас уже есть преимущество на бросок атаки заклинанием, вы можете один раз перебросить одну из костей."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Guided Strike"
+      "en": "Guided Strike",
+      "destruction": {
+        "description": "",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вы совершаете с преимуществом броски атаки заклинанием в рамках разрушительного заряда. Если подпитка даёт разрушительному заряду дополнительные броски атаки (например, талант Луч (форма заряда)), преимущество получают все броски атаки заклинанием этого сотворения. Если у вас уже есть преимущество на бросок атаки заклинанием, вы можете один раз перебросить одну из костей."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

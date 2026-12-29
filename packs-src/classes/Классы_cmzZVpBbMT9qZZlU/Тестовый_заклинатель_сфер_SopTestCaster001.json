@@ -1,0 +1,157 @@
+{
+  "name": "Заклинатель сфер (тестовый)",
+  "type": "class",
+  "_id": "SopTestCaster001",
+  "img": "icons/magic/fire/barrier-shield-explosion-yellow.webp",
+  "folder": "cmzZVpBbMT9qZZlU",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "spheres-of-power": {
+      "startingSpellPoints": 12
+    }
+  },
+  "effects": [],
+  "system": {
+    "description": {
+      "value": "<p>Тестовый класс с полной прогрессией магии Сфер и Интеллектом как ключевой характеристикой. Перетащите класс на новый лист персонажа и подтвердите продвижение. У персонажа без настроенного запаса появится 12 очков заклинаний.</p><p>На 1-м уровне доступны сфера Разрушения, два типа заряда, четыре формы, Направленный удар и Избирательный заряд. На 5-м уровне добавляются Облако, Пробивающий и Распыляющий заряды. На 11-м открывается Катастрофа.</p>",
+      "chat": ""
+    },
+    "identifier": "sop-test-caster",
+    "levels": 1,
+    "hd": {
+      "denomination": "d6",
+      "spent": 0,
+      "additional": ""
+    },
+    "properties": [],
+    "primaryAbility": {
+      "value": [
+        "int"
+      ],
+      "all": true
+    },
+    "spellcasting": {
+      "progression": "sphereFull",
+      "ability": "int",
+      "preparation": {
+        "formula": ""
+      }
+    },
+    "advancement": {
+      "SopTestCasterHit": {
+        "_id": "SopTestCasterHit",
+        "type": "HitPoints",
+        "configuration": {},
+        "value": {}
+      },
+      "SopTestCasterL01": {
+        "_id": "SopTestCasterL01",
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.spheres-of-power.spheres.Item.hkq3YzP6lsli0DhZ",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.FhP0c4R4CM8JqsRG",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.2jzz2PnxPWA42a8k",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.NEdQxBUmP8DC1GUo",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.Av2QLfneI8gvPpiT",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.byiMudwxVffxPlJL",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.zZp9PHBfbAH2k400",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.6WeuTxOQC8OCkle6",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.gBVGU9lDESuCYEeb",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {},
+        "level": 1,
+        "title": "Разрушение — стартовый набор"
+      },
+      "SopTestCasterL05": {
+        "_id": "SopTestCasterL05",
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.qy3uxCW3ZdWgLQqp",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.Reb0nWWwa8oYQIZh",
+              "optional": false
+            },
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.z63xTf97P5pkbj9x",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {},
+        "level": 5,
+        "title": "Разрушение — продвинутые таланты"
+      },
+      "SopTestCasterL11": {
+        "_id": "SopTestCasterL11",
+        "type": "ItemGrant",
+        "configuration": {
+          "items": [
+            {
+              "uuid": "Compendium.spheres-of-power.magic-talents.Item.gYzESKwtF5CNhVTT",
+              "optional": false
+            }
+          ],
+          "optional": false,
+          "spell": null
+        },
+        "value": {},
+        "level": 11,
+        "title": "Разрушение — Катастрофа"
+      }
+    },
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "custom": "Тестовый класс модуля",
+      "license": ""
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.361",
+    "systemId": "dnd5e",
+    "systemVersion": "5.3.3"
+  },
+  "_key": "!items!SopTestCaster001"
+}

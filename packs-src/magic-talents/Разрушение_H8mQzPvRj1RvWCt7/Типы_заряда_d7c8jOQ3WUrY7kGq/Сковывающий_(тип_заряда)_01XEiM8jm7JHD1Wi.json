@@ -5,7 +5,92 @@
   "img": "icons/magic/fire/explosion-fireball-large-orange.webp",
   "folder": "d7c8jOQ3WUrY7kGq",
   "system": {
-    "activities": {},
+    "activities": {
+      "trSqsptJt27A9UYC": {
+        "_id": "trSqsptJt27A9UYC",
+        "type": "utility",
+        "name": "Сковывающий",
+        "img": "",
+        "sort": 100000,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "value": "",
+          "units": "inst",
+          "concentration": false,
+          "special": "",
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "units": "ft"
+          },
+          "affects": {
+            "count": "",
+            "type": "",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": false,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false,
+          "identifier": ""
+        },
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        }
+      }
+    },
     "uses": {
       "spent": 0,
       "recovery": [],
@@ -52,7 +137,12 @@
       "advanced": false,
       "associatedSphere": "conjuration",
       "tags": [],
-      "en": "Restraining"
+      "en": "Restraining",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет дробящий урон. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Силы. Любое существо, получившее урон от заряда, становится схваченным до конца вашего следующего хода.",
+        "augments": [],
+        "nature": null
+      }
     }
   },
   "_stats": {

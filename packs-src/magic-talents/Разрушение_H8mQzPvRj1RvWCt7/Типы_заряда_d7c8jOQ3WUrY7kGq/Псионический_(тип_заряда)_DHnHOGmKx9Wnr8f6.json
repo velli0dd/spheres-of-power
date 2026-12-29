@@ -9,27 +9,17 @@
       "tQHb42iPmdTDMoSp": {
         "_id": "tQHb42iPmdTDMoSp",
         "type": "utility",
-        "name": "Подпитка (1 оч.): вы также совершаете с преимуществом…",
+        "name": "Псионический",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "вы также совершаете с преимуществом спасброски от существ, получивших урон от заряда."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "divination",
       "tags": [],
-      "en": "Psionic"
+      "en": "Psionic",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон психической энергией. Любое существо, получившее урон от заряда, до конца вашего следующего хода совершает с помехой броски атаки против вас. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Интеллекта.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вы также совершаете с преимуществом спасброски от существ, получивших урон от заряда."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

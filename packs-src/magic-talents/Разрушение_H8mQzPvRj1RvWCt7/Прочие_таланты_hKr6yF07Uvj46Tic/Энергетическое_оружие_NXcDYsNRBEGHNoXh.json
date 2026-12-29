@@ -76,183 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        }
-      },
-      "YyyO3MSIVSEg9x7Z": {
-        "_id": "YyyO3MSIVSEg9x7Z",
-        "type": "utility",
-        "name": "Подпитка (1 оч.): в течение длительности, атакуя этим оружием,…",
-        "img": "",
-        "sort": 200000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": false
+          }
         },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "в течение длительности, атакуя этим оружием, вы можете совершать бросок атаки заклинанием вместо броска атаки оружием."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        }
-      },
-      "xDRBB81rj5spgP5X": {
-        "_id": "xDRBB81rj5spgP5X",
-        "type": "utility",
-        "name": "Подпитка (2 оч.): эффект сохраняется до конца длительности без…",
-        "img": "",
-        "sort": 300000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "2",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "эффект сохраняется до конца длительности без концентрации. Эту подпитку можно применить в свой ход после сотворения эффекта, не тратя действия."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
         "roll": {
           "formula": "",
           "name": "",
@@ -307,7 +137,23 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Energy Weapon"
+      "en": "Energy Weapon",
+      "destruction": {
+        "description": "Вы создаёте оружие, которым владеете, — оно выглядит сотканным из застывшей энергии. Если вы создаёте дальнобойное оружие, оно также каждый раунд производит количество боеприпасов, равное вашему бонусу мастерства. Вместо дробящего, колющего или рубящего урона оружие причиняет урон вида, соответствующего одному из ваших талантов (тип заряда). Независимо от вида урона, оружие считается магическим для преодоления иммунитета и сопротивления урону.\n\nЕсли вы роняете или бросаете оружие, оно рассеивается в конце хода. Созданные этим эффектом боеприпасы также рассеиваются в конце хода. После этого, пока эффект длится, вы можете бонусным действием вернуть оружие себе в руку.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "в течение длительности, атакуя этим оружием, вы можете совершать бросок атаки заклинанием вместо броска атаки оружием."
+          },
+          {
+            "cost": 2,
+            "label": null,
+            "text": "эффект сохраняется до конца длительности без концентрации. Эту подпитку можно применить в свой ход после сотворения эффекта, не тратя действия."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

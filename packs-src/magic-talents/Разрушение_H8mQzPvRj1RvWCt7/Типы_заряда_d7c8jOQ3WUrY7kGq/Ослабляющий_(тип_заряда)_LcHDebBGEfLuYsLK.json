@@ -9,27 +9,17 @@
       "GTGqQvzYl1zySR3f": {
         "_id": "GTGqQvzYl1zySR3f",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа, получившие урон, должны преуспеть в…",
+        "name": "Ослабляющий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, получившие урон, должны преуспеть в спасброске Телосложения, иначе не получают преимуществ от регенерации до начала вашего следующего хода."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "enhancement",
       "tags": [],
-      "en": "Degrading"
+      "en": "Degrading",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. До начала вашего следующего хода все атаки по существу, получившему урон от заряда, считаются магическими.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа, получившие урон, должны преуспеть в спасброске Телосложения, иначе не получают преимуществ от регенерации до начала вашего следующего хода."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

@@ -9,27 +9,17 @@
       "qOOVNARRVF1X6mKD": {
         "_id": "qOOVNARRVF1X6mKD",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа, проваливающие спасбросок, вместо…",
+        "name": "Громовой",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, проваливающие спасбросок, вместо этого становятся ошеломлёнными до начала вашего следующего хода."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "weather",
       "tags": [],
-      "en": "Thunder"
+      "en": "Thunder",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон звуком. Любое существо, получившее урон от заряда, должно преуспеть в спасброске Телосложения, иначе становится оглохшим на 1 минуту. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Телосложения.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа, проваливающие спасбросок, вместо этого становятся ошеломлёнными до начала вашего следующего хода."
+          }
+        ],
+        "nature": "если вы находитесь в области с ветром, а также засушливостью или осадками силой 1 или выше каждый, вы можете сделать так, чтобы ваш разрушительный заряд не считался магией при воздействии на существ, имеющих бонус против магии, сопротивление или иммунитет к ней."
+      }
     }
   },
   "_stats": {

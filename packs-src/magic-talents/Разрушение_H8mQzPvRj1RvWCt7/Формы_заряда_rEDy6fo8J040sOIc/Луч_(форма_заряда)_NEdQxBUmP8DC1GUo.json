@@ -77,7 +77,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "attack": {
           "ability": "none",
           "bonus": "@spheres.mod",
@@ -209,7 +215,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "attack": {
           "ability": "none",
           "bonus": "@spheres.mod",
@@ -259,94 +271,6 @@
             }
           ]
         }
-      },
-      "giC6Ij8Pq9MGj70K": {
-        "_id": "giC6Ij8Pq9MGj70K",
-        "type": "utility",
-        "name": "Подпитка (1 оч.): вы можете выпустить 2 луча",
-        "img": "",
-        "sort": 300000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "вы можете выпустить 2 луча. Количество лучей увеличивается на 1 на 5-м (3 луча), 11-м (4 луча) и 17-м (5 лучей) уровнях, но ни одно существо или предмет не может стать целью больше чем одного луча."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        }
       }
     },
     "uses": {
@@ -395,7 +319,18 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Ray"
+      "en": "Ray",
+      "destruction": {
+        "description": "Вы выпускаете разрушительный заряд в виде луча, совершая дальнобойную атаку заклинанием. Если цель находится в пределах вашей естественной досягаемости, вместо этого вы можете совершить рукопашную атаку заклинанием.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "вы можете выпустить 2 луча. Количество лучей увеличивается на 1 на 5-м (3 луча), 11-м (4 луча) и 17-м (5 лучей) уровнях, но ни одно существо или предмет не может стать целью больше чем одного луча."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

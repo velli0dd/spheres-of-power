@@ -9,27 +9,17 @@
       "ATBiHsvlqptred4A": {
         "_id": "ATBiHsvlqptred4A",
         "type": "utility",
-        "name": "Подпитка (1 оч.): до начала вашего следующего хода существа,…",
+        "name": "Срывающий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "до начала вашего следующего хода существа, получившие урон от заряда, должны совершать проверку концентрации, чтобы использовать любое заклинание или магический эффект."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -143,7 +139,18 @@
       "tags": [
         "рассеивание"
       ],
-      "en": "Disrupting"
+      "en": "Disrupting",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. Существа, получившие урон от заряда, до начала вашего следующего хода совершают с помехой все проверки концентрации.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "до начала вашего следующего хода существа, получившие урон от заряда, должны совершать проверку концентрации, чтобы использовать любое заклинание или магический эффект."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

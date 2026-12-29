@@ -9,27 +9,17 @@
       "cwcKrNZ4U42M6de0": {
         "_id": "cwcKrNZ4U42M6de0",
         "type": "utility",
-        "name": "Подпитка (1 оч.): при использовании формы заряда Ваяние (форма…",
+        "name": "Катастрофа",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "при использовании формы заряда Ваяние (форма заряда) линия становится длиной 500 футов, конус — длиной 90 футов, либо вы поражаете всё в пределах 30 футов от себя."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": true,
       "associatedSphere": null,
       "tags": [],
-      "en": "Calamity"
+      "en": "Calamity",
+      "destruction": {
+        "description": "",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "при использовании формы заряда Ваяние (форма заряда) линия становится длиной 500 футов, конус — длиной 90 футов, либо вы поражаете всё в пределах 30 футов от себя."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

@@ -77,7 +77,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -203,7 +209,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -246,94 +258,6 @@
               }
             }
           ]
-        }
-      },
-      "2vMZHNEQ34Xz1f5r": {
-        "_id": "2vMZHNEQ34Xz1f5r",
-        "type": "utility",
-        "name": "Подпитка (1 оч.): когда цель проваливает спасбросок от вашего…",
-        "img": "",
-        "sort": 300000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "когда цель проваливает спасбросок от вашего разрушительного заряда, вы можете бонусным действием заставить заряд перескочить на другую цель. За раунд заряд может перескочить на количество целей, равное вашему бонусу мастерства. Каждая цель должна находиться в пределах 30 футов от предыдущей и в пределах дистанции вашего разрушительного заряда. Ни одна цель не может быть поражена зарядом больше одного раза. Эта подпитка выбирается, когда первая цель проваливает спасбросок."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
         }
       }
     },
@@ -383,7 +307,18 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Chain Blast"
+      "en": "Chain Blast",
+      "destruction": {
+        "description": "Ваш разрушительный заряд дугой устремляется к выбранной вами цели, которую вы видите в пределах дистанции. Цель может избежать урона успешным спасброском Ловкости, но если итоговая стоимость вашего разрушительного заряда составляет 1 оч. или больше, успешный спасбросок вместо этого вдвое уменьшает урон и отменяет дополнительные эффекты, которые (тип заряда) наложил бы на цель.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "когда цель проваливает спасбросок от вашего разрушительного заряда, вы можете бонусным действием заставить заряд перескочить на другую цель. За раунд заряд может перескочить на количество целей, равное вашему бонусу мастерства. Каждая цель должна находиться в пределах 30 футов от предыдущей и в пределах дистанции вашего разрушительного заряда. Ни одна цель не может быть поражена зарядом больше одного раза. Эта подпитка выбирается, когда первая цель проваливает спасбросок."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

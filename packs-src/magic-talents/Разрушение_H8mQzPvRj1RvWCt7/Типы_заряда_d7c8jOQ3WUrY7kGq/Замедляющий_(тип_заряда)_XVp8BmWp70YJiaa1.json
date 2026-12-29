@@ -9,27 +9,17 @@
       "THFCaoHwrrAlLQbF": {
         "_id": "THFCaoHwrrAlLQbF",
         "type": "utility",
-        "name": "Подпитка (1 оч.): существа, проваливающие спасбросок, вместо…",
+        "name": "Замедляющий",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "существа, проваливающие спасбросок, вместо этого становятся ошеломлёнными на 1 раунд."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -141,7 +137,18 @@
       "advanced": false,
       "associatedSphere": "time",
       "tags": [],
-      "en": "Slowing"
+      "en": "Slowing",
+      "destruction": {
+        "description": "Ваш разрушительный заряд причиняет урон силовым полем. Любое существо, получившее урон от заряда, должно совершить спасбросок Мудрости, иначе в течение 1 раунда в свой ход может совершить либо действие, либо бонусное действие, но не оба. Если талант (форма заряда) позволяет совершить спасбросок Ловкости, вместо него совершается спасбросок Мудрости.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "существа, проваливающие спасбросок, вместо этого становятся ошеломлёнными на 1 раунд."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

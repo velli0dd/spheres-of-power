@@ -77,7 +77,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              1
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -203,7 +211,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              1
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -329,7 +345,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              2
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -455,7 +479,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              2
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -581,7 +613,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              2
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -707,7 +747,15 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [
+              2
+            ],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -799,7 +847,23 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Sculpt"
+      "en": "Sculpt",
+      "destruction": {
+        "description": "",
+        "augments": [
+          {
+            "cost": 0,
+            "label": null,
+            "text": "ваш разрушительный заряд поражает область радиусом 5 футов с центром в пределах дистанции. Вы можете исключить себя из этой области. Цели могут избежать урона успешным спасброском Ловкости, но если итоговая стоимость вашего разрушительного заряда составляет 1 оч. или больше, успешный спасбросок вместо этого вдвое уменьшает урон и отменяет дополнительные эффекты, которые (тип заряда) наложил бы на цель."
+          },
+          {
+            "cost": 1,
+            "label": null,
+            "text": "ваш разрушительный заряд становится 30-футовым конусом или линией длиной 120 футов и шириной 5 футов, исходящими из точки в пределах дистанции. Цели могут избежать урона успешным спасброском Ловкости, но если итоговая стоимость вашего разрушительного заряда составляет 1 оч. или больше, успешный спасбросок вместо этого вдвое уменьшает урон и отменяет дополнительные эффекты, которые (тип заряда) наложил бы на цель."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

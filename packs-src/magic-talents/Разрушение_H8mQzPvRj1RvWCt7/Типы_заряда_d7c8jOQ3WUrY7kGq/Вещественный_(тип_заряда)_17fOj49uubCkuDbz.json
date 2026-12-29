@@ -9,27 +9,17 @@
       "6GOapAEsBhXQ0JUb": {
         "_id": "6GOapAEsBhXQ0JUb",
         "type": "utility",
-        "name": "Подпитка (1 оч.): предмет или предметы разбиваются, и их…",
+        "name": "Вещественный",
         "img": "",
         "sort": 100000,
         "activation": {
-          "type": "special",
+          "type": "action",
           "value": null,
           "condition": "",
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -37,7 +27,7 @@
           "spellSlot": false
         },
         "description": {
-          "chatFlavor": "предмет или предметы разбиваются, и их обломки остаются на 1 минуту: клетки, задетые разрушительным зарядом, на 1 минуту становятся труднопроходимой местностью."
+          "chatFlavor": ""
         },
         "duration": {
           "value": "",
@@ -86,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": false,
+            "covered": [],
+            "generated": true
+          }
+        },
         "roll": {
           "formula": "",
           "name": "",
@@ -143,7 +139,18 @@
       "tags": [
         "созидание"
       ],
-      "en": "Physical"
+      "en": "Physical",
+      "destruction": {
+        "description": "Каждый раз, применяя этот талант (тип заряда), выберите дробящий, колющий или рубящий урон. Ваш разрушительный заряд причиняет урон выбранного вида. Ваш разрушительный заряд не считается магией для эффектов, дающих сопротивление, иммунитет или иные преимущества против магии.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "предмет или предметы разбиваются, и их обломки остаются на 1 минуту: клетки, задетые разрушительным зарядом, на 1 минуту становятся труднопроходимой местностью."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {

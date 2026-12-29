@@ -76,7 +76,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -201,7 +207,13 @@
           "requireMagic": false,
           "identifier": ""
         },
-        "flags": {},
+        "flags": {
+          "spheres-of-power": {
+            "blast": true,
+            "covered": [],
+            "generated": false
+          }
+        },
         "save": {
           "ability": [
             "dex"
@@ -244,182 +256,6 @@
               }
             }
           ]
-        }
-      },
-      "4wGGgyWCzkBFOPFf": {
-        "_id": "4wGGgyWCzkBFOPFf",
-        "type": "utility",
-        "name": "Подпитка (1 оч.): увеличьте длину линии на любое расстояние…",
-        "img": "",
-        "sort": 300000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "увеличьте длину линии на любое расстояние вплоть до дистанции вашего разрушительного заряда."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        }
-      },
-      "k7IkPxdDAp67gdan": {
-        "_id": "k7IkPxdDAp67gdan",
-        "type": "utility",
-        "name": "Подпитка (1 оч.): после разрешения эффекта вы можете оказаться…",
-        "img": "",
-        "sort": 400000,
-        "activation": {
-          "type": "special",
-          "value": null,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "targets": [
-            {
-              "type": "attribute",
-              "target": "spheres.spellPoints.value",
-              "value": "1",
-              "scaling": {
-                "mode": "",
-                "formula": ""
-              }
-            }
-          ],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": false
-        },
-        "description": {
-          "chatFlavor": "после разрешения эффекта вы можете оказаться в любой точке линии, если это свободное пространство."
-        },
-        "duration": {
-          "value": "",
-          "units": "inst",
-          "concentration": false,
-          "special": "",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "",
-          "special": "",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "count": "",
-            "contiguous": false,
-            "type": "",
-            "size": "",
-            "width": "",
-            "height": "",
-            "units": "ft"
-          },
-          "affects": {
-            "count": "",
-            "type": "",
-            "choice": false,
-            "special": ""
-          },
-          "prompt": false,
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "visibility": {
-          "level": {
-            "min": null,
-            "max": null
-          },
-          "requireAttunement": false,
-          "requireIdentification": false,
-          "requireMagic": false,
-          "identifier": ""
-        },
-        "flags": {},
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
         }
       }
     },
@@ -469,7 +305,23 @@
       "advanced": false,
       "associatedSphere": null,
       "tags": [],
-      "en": "Leap"
+      "en": "Leap",
+      "destruction": {
+        "description": "Ваш разрушительный заряд становится линией шириной 5 футов и длиной 10 футов. После разрешения эффекта вы оказываетесь в последней клетке линии (или в ближайшем свободном пространстве). Цели могут избежать урона успешным спасброском Ловкости, но если итоговая стоимость вашего разрушительного заряда составляет 1 оч. или больше, успешный спасбросок вместо этого вдвое уменьшает урон и отменяет дополнительные эффекты, которые (тип заряда) наложил бы на цель. Считается, что вы не проходили через промежуточное пространство, и ваше перемещение не провоцирует атак по возможности.",
+        "augments": [
+          {
+            "cost": 1,
+            "label": null,
+            "text": "увеличьте длину линии на любое расстояние вплоть до дистанции вашего разрушительного заряда."
+          },
+          {
+            "cost": 1,
+            "label": null,
+            "text": "после разрешения эффекта вы можете оказаться в любой точке линии, если это свободное пространство."
+          }
+        ],
+        "nature": null
+      }
     }
   },
   "_stats": {
